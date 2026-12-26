@@ -4,6 +4,7 @@ import { join } from "node:path";
 const line = "I swore I'd quit snoozing alarms, then set five, named the last one 'serious,' and slept through a group chat applauding my discipline.";
 
 if (line.length > 160) throw new Error("line too long: " + line.length);
+if (line.trim() !== line || line.length === 0) throw new Error("line must be non-empty and unpadded");
 if (line.includes("\n")) throw new Error("must be one line");
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(out, { recursive: true });
